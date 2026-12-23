@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: '30 18 * * 0' # Mondays, 02:30 Taiwan time, before the daily deploy
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-mmxb3i]
-    paths: [scripts/import-enterprise.ts, src/lib/docFormatter.ts]
 
 permissions:
   contents: write

@@ -1,0 +1,7 @@
+// Keeps links to the old address working: arcgis-pro-guidance.* → arcgis-guidance.*
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arcgis-pro-guidance",
+  "main": "src/worker/redirect.ts",
+  "compatibility_date": "2026-11-01"
+}

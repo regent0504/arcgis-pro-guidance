@@ -30,7 +30,7 @@ interface PersistedOffsetCache {
   spans: Record<string, PageSpan>;
 }
 
-const OFFSET_CACHE_VERSION = 1;
+const OFFSET_CACHE_VERSION = 2;
 
 function mergeCounts(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
   const merged = { ...a };
