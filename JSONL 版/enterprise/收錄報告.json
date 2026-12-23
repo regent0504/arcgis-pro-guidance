@@ -1,0 +1,22 @@
+{
+  "official_pages": 1235,
+  "indexed_pages": 1235,
+  "cards": 27745,
+  "by_chapter": {
+    "enterprise": 1235
+  },
+  "by_type": {
+    "說明": 20825,
+    "表格": 5326,
+    "有序步驟": 1412,
+    "程式或語法": 182
+  },
+  "by_language": {
+    "官方中文轉繁體": 1207,
+    "官方英文原文": 28
+  },
+  "missing": [],
+  "excluded": [],
+  "content_pages": 1235,
+  "sdk_member_urls": 0
+}
