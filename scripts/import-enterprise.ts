@@ -53,13 +53,43 @@ const SECTIONS: Record<string, [en: string, zh: string]> = {
 
 const toTaiwan = Converter({ from: 'cn', to: 'twp' });
 
-/** Simplified → Taiwan Traditional, undoing phrase conversions that are wrong for ArcGIS terms. */
+/**
+ * Repairs for the phrase-based converter: words it splits wrongly (e.g. "被发布" → "被髮布") and
+ * general IT wording that does not fit ArcGIS terms. Applied in order.
+ */
+const REPAIRS: Array<[RegExp, string]> = [
+  [/髮/g, '發'],
+  [/麵/g, '面'],
+  [/錶/g, '表'],
+  [/隻/g, '只'],
+  [/閤/g, '合'],
+  [/瞭(?=解決)/g, '了'],
+  [/瞭(?!解|望|然)/g, '了'],
+  [/捲(?![動雲起])/g, '卷'],
+  [/乾管/g, '幹管'],
+  [/釋出/g, '發布'],
+  [/許可權/g, '權限'],
+  [/專案/g, '項目'], // 项目 is a portal "item", not a project
+  [/模板/g, '範本'],
+  [/型別/g, '類型'],
+  [/引數/g, '參數'],
+  [/例項/g, '實例'],
+  [/字段/g, '欄位'],
+  [/賬戶/g, '帳戶'],
+  [/計算機/g, '電腦'],
+  [/區域性/g, '局部'],
+  [/全域性/g, '全域'],
+  [/高階/g, '進階'],
+  [/嚮導/g, '精靈'],
+  [/相簿/g, '圖庫'],
+  [/安裝程序/g, '安裝程式'],
+  [/(?<!Esri )社群/g, '社區'],
+  [/門戶網站|門戶/g, '入口網站'],
+];
+
+/** Simplified Chinese → Traditional Chinese with Taiwan wording. */
 function toTraditional(text: string): string {
-  return toTaiwan(text)
-    .replaceAll('釋出', '發布')
-    .replaceAll('許可權', '權限')
-    .replaceAll('專案', '項目') // 项目 is a portal "item", not a project
-    .replaceAll('模板', '範本');
+  return REPAIRS.reduce((out, [pattern, value]) => out.replace(pattern, value), toTaiwan(text));
 }
 
 async function fetchHtml(url: string): Promise<{ status: number; html: string }> {
@@ -99,7 +129,7 @@ function extractLinks(html: string, pageUrl: string): string[] {
       const url = new URL($(a).attr('href') ?? '', pageUrl);
       if (!/^\/en\/arcgis-enterprise\/(?:latest|\d+\.\d+)\//.test(url.pathname)) return;
       const rel = normalizeEsriDocPath(url.origin + url.pathname);
-      if (rel?.startsWith(PREFIX)) found.add(rel);
+      if (rel?.startsWith(PREFIX) && rel !== `${PREFIX}index.html`) found.add(rel);
     } catch {
       // not a URL
     }

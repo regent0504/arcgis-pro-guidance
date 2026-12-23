@@ -1,8 +1,8 @@
-# ArcGIS Pro Docs AI Gateway
+# ArcGIS Docs AI Gateway
 
 **[開啟正式站](https://arcgis-guidance.regent0504.workers.dev/)** · [AI 文件索引](https://arcgis-guidance.regent0504.workers.dev/llms.txt) · [OpenAPI 3.1](https://arcgis-guidance.regent0504.workers.dev/api/openapi.json)
 
-這個專案將 Esri 的 ArcGIS Pro 說明文件整理成可用繁體中文或英文搜尋的知識庫，並提供 Markdown 與 JSON，方便 AI 助理、IDE 或腳本擷取單篇文件。內容涵蓋入門、應用程式說明、地理處理工具、ArcPy 與 ArcGIS Pro SDK for .NET。
+這個專案將 Esri 的 ArcGIS Pro 與 ArcGIS Enterprise（含 Portal for ArcGIS）說明文件整理成可用繁體中文或英文搜尋的知識庫，並提供 Markdown 與 JSON，方便 AI 助理、IDE 或腳本擷取單篇文件。內容涵蓋入門、應用程式說明、地理處理工具、ArcPy、ArcGIS Pro SDK for .NET，以及 Portal 的發布圖層與服務、共用、成員權限、部署和管理教學。
 
 ## 從哪裡開始
 
@@ -24,7 +24,7 @@
 | [`/api/chapters`](https://arcgis-guidance.regent0504.workers.dev/api/chapters) · [`/api/stats`](https://arcgis-guidance.regent0504.workers.dev/api/stats) | 查詢章節、文件數量與語料統計。 |
 | [`/api/openapi.json`](https://arcgis-guidance.regent0504.workers.dev/api/openapi.json) | OpenAPI 3.1 規格，供支援 OpenAPI 的工具讀取。 |
 
-**分章節全文** · [入門指南](https://arcgis-guidance.regent0504.workers.dev/llms/get-started.txt) · [應用程式說明](https://arcgis-guidance.regent0504.workers.dev/llms/help.txt) · [地理處理工具參考](https://arcgis-guidance.regent0504.workers.dev/llms/tool-reference.txt) · [ArcPy](https://arcgis-guidance.regent0504.workers.dev/llms/arcpy.txt) · [.NET SDK](https://arcgis-guidance.regent0504.workers.dev/llms/sdk.txt)
+**分章節全文** · [入門指南](https://arcgis-guidance.regent0504.workers.dev/llms/get-started.txt) · [應用程式說明](https://arcgis-guidance.regent0504.workers.dev/llms/help.txt) · [地理處理工具參考](https://arcgis-guidance.regent0504.workers.dev/llms/tool-reference.txt) · [ArcPy](https://arcgis-guidance.regent0504.workers.dev/llms/arcpy.txt) · [.NET SDK](https://arcgis-guidance.regent0504.workers.dev/llms/sdk.txt) · [ArcGIS Enterprise 與 Portal](https://arcgis-guidance.regent0504.workers.dev/llms/enterprise.txt)
 
 ### 範例：查找 Buffer 工具
 
@@ -43,9 +43,25 @@ curl --fail --silent --show-error --get \
   --data-urlencode 'format=markdown'
 ```
 
+### 範例：查找 Portal 發布教學
+
+ArcGIS Enterprise 的文件路徑以 `enterprise/` 開頭，對應官方網址 `https://doc.esri.com/en/arcgis-enterprise/latest/` 之後的路徑。
+
+```bash
+curl --fail --silent --show-error --get \
+  'https://arcgis-guidance.regent0504.workers.dev/api/search' \
+  --data-urlencode 'q=發布託管要素圖層' \
+  --data-urlencode 'chapter=enterprise'
+
+curl --fail --silent --show-error --get \
+  'https://arcgis-guidance.regent0504.workers.dev/api/page' \
+  --data-urlencode 'path=enterprise/share/publish-features.html' \
+  --data-urlencode 'format=markdown'
+```
+
 ## 同步與部署
 
-正式站由 Cloudflare Workers 提供介面與 API，Cloudflare R2 儲存語料及全文匯出。GitHub Actions 預定**每天台灣時間 03:30** 巡檢 Esri 文件並部署，推送至 `main` 也會觸發建置與部署。
+正式站由 Cloudflare Workers 提供介面與 API，Cloudflare R2 儲存語料及全文匯出。GitHub Actions 預定**每天台灣時間 03:30** 巡檢 Esri 文件並部署，推送至 `main` 也會觸發建置與部署。ArcGIS Enterprise 章節每週一台灣時間 02:30 由另一個工作流程（`import-enterprise.yml`）全量重新擷取，並隨當天的每日部署上線。
 
 正式站的「自動同步引擎」頁面供唯讀查閱，可查看最近一次排程結果、同步紀錄與覆寫清單。具備儲存庫權限的維護者可在 GitHub Actions 手動觸發工作流程。 [GitHub Actions 執行紀錄](https://github.com/regent0504/arcgis-pro-guidance/actions/workflows/sync-and-deploy.yml) · [Cloudflare 部署設定](DEPLOY-CLOUDFLARE.md)
 
@@ -64,4 +80,4 @@ npm run dev
 
 ## 文件來源
 
-語料整理自 Esri ArcGIS Pro 官方說明。各篇文件的英文原文連結和版本資訊可用來核對參數、授權需求與版本差異。 [Esri ArcGIS Pro 官方文件](https://doc.esri.com/en/arcgis-pro/latest/)
+語料整理自 Esri ArcGIS Pro 與 ArcGIS Enterprise 官方說明。ArcGIS Enterprise 章節優先採用官方簡體中文版並轉為台灣繁體，沒有中文版的頁面保留英文；中文版的版本可能落後英文版，請以各頁標示的版本為準。各篇文件的英文原文連結和版本資訊可用來核對參數、授權需求與版本差異。 [Esri ArcGIS Pro 官方文件](https://doc.esri.com/en/arcgis-pro/latest/) · [Esri ArcGIS Enterprise 官方文件](https://doc.esri.com/en/arcgis-enterprise/latest/)
