@@ -206,7 +206,7 @@ async function handleBundle(
   });
 
   const header = [
-    '# ArcGIS Pro Documentation — Filtered AI Context Bundle',
+    '# ArcGIS Pro & ArcGIS Enterprise Documentation — Filtered AI Context Bundle',
     '',
     `- Source Gateway: ${resolveBaseUrl(request, env)}`,
     `- Chapter Filter: ${chapter ?? 'all'}`,

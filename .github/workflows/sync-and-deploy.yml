@@ -80,3 +80,8 @@ jobs:
       - name: Deploy Worker
         if: steps.secrets.outputs.ready == 'true'
         run: npx wrangler deploy
+
+      # The site used to live at arcgis-pro-guidance.regent0504.workers.dev.
+      - name: Redirect the old address to the new one
+        if: steps.secrets.outputs.ready == 'true'
+        run: npx wrangler deploy --config wrangler.redirect.jsonc

@@ -30,7 +30,29 @@ interface PersistedOffsetCache {
   spans: Record<string, PageSpan>;
 }
 
-const OFFSET_CACHE_VERSION = 1;
+const OFFSET_CACHE_VERSION = 2;
+
+function mergeCounts(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
+  const merged = { ...a };
+  for (const [key, n] of Object.entries(b)) merged[key] = (merged[key] ?? 0) + n;
+  return merged;
+}
+
+/** Adds the counts of a separately imported chapter to the base corpus report. */
+function mergeReports(base: CollectionReport, extra: CollectionReport): CollectionReport {
+  return {
+    ...base,
+    official_pages: base.official_pages + extra.official_pages,
+    indexed_pages: base.indexed_pages + extra.indexed_pages,
+    cards: base.cards + extra.cards,
+    content_pages: base.content_pages + extra.content_pages,
+    by_chapter: mergeCounts(base.by_chapter, extra.by_chapter),
+    by_type: mergeCounts(base.by_type, extra.by_type),
+    by_language: mergeCounts(base.by_language, extra.by_language),
+    missing: [...base.missing, ...extra.missing],
+    excluded: [...base.excluded, ...extra.excluded],
+  };
+}
 
 export class CorpusStore {
   readonly rootDir: string;
@@ -84,7 +106,11 @@ export class CorpusStore {
   private loadReport(): CollectionReport {
     const reportPath = path.join(this.jsonlDir, '收錄報告.json');
     if (fs.existsSync(reportPath)) {
-      return JSON.parse(fs.readFileSync(reportPath, 'utf8')) as CollectionReport;
+      const base = JSON.parse(fs.readFileSync(reportPath, 'utf8')) as CollectionReport;
+      const enterprisePath = path.join(this.jsonlDir, 'enterprise', '收錄報告.json');
+      return fs.existsSync(enterprisePath)
+        ? mergeReports(base, JSON.parse(fs.readFileSync(enterprisePath, 'utf8')) as CollectionReport)
+        : base;
     }
     return {
       official_pages: 0,
@@ -105,6 +131,11 @@ export class CorpusStore {
     if (!fs.existsSync(catalogPath)) return;
     const raw = fs.readFileSync(catalogPath, 'utf8');
     this.catalog = JSON.parse(raw) as CatalogEntry[];
+    // The ArcGIS Enterprise chapter is imported separately and keeps its own catalog.
+    const enterprisePath = path.join(this.jsonlDir, 'enterprise', '目錄.json');
+    if (fs.existsSync(enterprisePath)) {
+      this.catalog.push(...(JSON.parse(fs.readFileSync(enterprisePath, 'utf8')) as CatalogEntry[]));
+    }
     this.catalogMap.clear();
     for (const entry of this.catalog) {
       this.catalogMap.set(entry.path, entry);

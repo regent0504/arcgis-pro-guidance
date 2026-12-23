@@ -304,7 +304,7 @@ export class SyncEngine {
   }
 
   /**
-   * Synchronizes a single official ArcGIS Pro documentation page against doc.esri.com.
+   * Synchronizes a single official Esri documentation page against doc.esri.com.
    */
   async syncSinglePage(
     rawPathOrUrl: string,
@@ -314,7 +314,7 @@ export class SyncEngine {
     const startedAt = new Date().toISOString();
 
     if (!normalized) {
-      throw new Error('請輸入有效的 ArcGIS Pro 官方文件路徑或 https://doc.esri.com/... 網址');
+      throw new Error('請輸入有效的 Esri 官方文件路徑或 https://doc.esri.com/... 網址');
     }
 
     const targetUrl = buildSafeEsriUrl(normalized, language);

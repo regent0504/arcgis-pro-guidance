@@ -137,10 +137,10 @@ ${origin}/api/openapi.json
       <section className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200 pb-6">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-medium text-sky-700">
-            Esri ArcGIS Pro 官方文件 AI 閘道 · 繁體中文與英文雙語索引
+            Esri ArcGIS Pro 與 ArcGIS Enterprise 官方文件 AI 閘道 · 繁體中文與英文雙語索引
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            將 ArcGIS Pro 說明文件轉化為 AI 工具可直接讀取的結構化 API 與 llms-full.txt
+            將 ArcGIS Pro 與 Portal 說明文件轉化為 AI 工具可直接讀取的結構化 API 與 llms-full.txt
           </h1>
           <p className="text-sm leading-relaxed text-slate-600">
             整合已收錄的完整離線語料庫，提供標準 <code className="font-mono text-slate-800">/llms.txt</code>、可篩選串流的{' '}
@@ -178,7 +178,7 @@ ${origin}/api/openapi.json
             {loading ? '—' : (stats?.report.official_pages ?? 0).toLocaleString('en-US')}
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            5 大核心章節 · 100% 索引覆蓋
+            6 大核心章節 · 100% 索引覆蓋
           </div>
         </div>
         <div className="bg-white p-5">
@@ -421,7 +421,7 @@ ${origin}/api/openapi.json
             </div>
 
             <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
-              資料來源涵蓋官方 3.7 繁體化正文、3.8 英文對照參數表，以及透過自動同步引擎即時更新的最新官方頁面。
+              資料來源涵蓋 ArcGIS Pro 官方 3.7 繁體化正文、3.8 英文對照參數表、ArcGIS Enterprise 官方文件，以及透過自動同步引擎即時更新的最新官方頁面。
             </div>
           </div>
         </div>

@@ -3,10 +3,10 @@ export function buildOpenApiSpec(baseUrl: string) {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'ArcGIS Pro Docs AI Gateway API',
+      title: 'ArcGIS Docs AI Gateway API',
       version: '1.0.0',
       description:
-        'Structured AI-readable documentation API and llms.txt / llms-full.txt gateway for official Esri ArcGIS Pro documentation with automated incremental syncing.',
+        'Structured AI-readable documentation API and llms.txt / llms-full.txt gateway for official Esri ArcGIS Pro and ArcGIS Enterprise (Portal for ArcGIS) documentation with automated incremental syncing.',
     },
     servers: [{ url: cleanBase }],
     paths: {
@@ -30,7 +30,7 @@ export function buildOpenApiSpec(baseUrl: string) {
               in: 'query',
               schema: {
                 type: 'string',
-                enum: ['get-started', 'help', 'tool-reference', 'arcpy', 'sdk'],
+                enum: ['get-started', 'help', 'tool-reference', 'arcpy', 'sdk', 'enterprise'],
               },
               description: 'Optional chapter filter',
             },
@@ -73,13 +73,13 @@ export function buildOpenApiSpec(baseUrl: string) {
       },
       '/api/search': {
         get: {
-          summary: 'Bilingual search across 16,567 ArcGIS Pro documentation pages',
+          summary: 'Bilingual search across ArcGIS Pro and ArcGIS Enterprise documentation pages',
           parameters: [
             { name: 'q', in: 'query', schema: { type: 'string' }, description: 'Search query (EN/ZH/Error code)' },
             {
               name: 'chapter',
               in: 'query',
-              schema: { type: 'string', enum: ['all', 'get-started', 'help', 'tool-reference', 'arcpy', 'sdk'] },
+              schema: { type: 'string', enum: ['all', 'get-started', 'help', 'tool-reference', 'arcpy', 'sdk', 'enterprise'] },
             },
             { name: 'limit', in: 'query', schema: { type: 'integer', default: 20, maximum: 100 } },
             { name: 'offset', in: 'query', schema: { type: 'integer', default: 0 } },

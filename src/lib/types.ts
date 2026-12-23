@@ -3,7 +3,8 @@ export type ChapterKey =
   | 'help'
   | 'tool-reference'
   | 'arcpy'
-  | 'sdk';
+  | 'sdk'
+  | 'enterprise';
 
 export const CHAPTER_KEYS: readonly ChapterKey[] = [
   'get-started',
@@ -11,6 +12,7 @@ export const CHAPTER_KEYS: readonly ChapterKey[] = [
   'tool-reference',
   'arcpy',
   'sdk',
+  'enterprise',
 ] as const;
 
 export const CHAPTER_LABELS: Record<ChapterKey, { zh: string; en: string; description: string }> = {
@@ -38,6 +40,11 @@ export const CHAPTER_LABELS: Record<ChapterKey, { zh: string; en: string; descri
     zh: 'ArcGIS Pro .NET SDK',
     en: 'ArcGIS Pro SDK',
     description: 'Add-in 開發入口、可擴展性模式與 29,029 筆 .NET API 成員索引',
+  },
+  enterprise: {
+    zh: 'ArcGIS Enterprise 與 Portal',
+    en: 'ArcGIS Enterprise & Portal',
+    description: 'Portal for ArcGIS 入口網站：發布圖層與服務、共用、群組、成員權限、部署與管理',
   },
 };
 
