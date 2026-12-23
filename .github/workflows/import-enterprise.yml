@@ -1,0 +1,22 @@
+name: Import ArcGIS Enterprise docs
+
+on:
+  push:
+    branches: [claude/project-thread-mmxb3i]
+    paths: [scripts/import-enterprise.ts]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/import-enterprise.ts --probe

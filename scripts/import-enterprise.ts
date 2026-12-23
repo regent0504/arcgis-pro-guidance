@@ -21,7 +21,7 @@ import { esriDocUrl, isAllowedEsriFetchUrl, normalizeEsriDocPath } from '../src/
 
 const OUT_DIR = path.join(process.cwd(), 'JSONL 版', 'enterprise');
 const PREFIX = 'enterprise/';
-const CONCURRENCY = 6;
+const CONCURRENCY = 5;
 const MAX_PAGES = 5000;
 const MAX_SHARD_BYTES = 15 * 1024 * 1024;
 const MAX_FAILED_RATIO = 0.02;
