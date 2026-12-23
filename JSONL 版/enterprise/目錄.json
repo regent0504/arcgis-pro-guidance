@@ -826,8 +826,8 @@
    "ArcGIS Enterprise 與 Portal",
    "規劃",
    "計劃您的部署",
-   "賬戶",
-   "瞭解 ArcGIS 賬戶"
+   "帳戶",
+   "瞭解 ArcGIS 帳戶"
   ],
   "included": true
  },
@@ -844,8 +844,8 @@
    "ArcGIS Enterprise 與 Portal",
    "規劃",
    "計劃您的部署",
-   "賬戶",
-   "ArcGIS Server 賬戶"
+   "帳戶",
+   "ArcGIS Server 帳戶"
   ],
   "included": true
  },
@@ -862,8 +862,8 @@
    "ArcGIS Enterprise 與 Portal",
    "規劃",
    "計劃您的部署",
-   "賬戶",
-   "高階配置方案"
+   "帳戶",
+   "進階配置方案"
   ],
   "included": true
  },
@@ -879,7 +879,7 @@
    "ArcGIS Enterprise 與 Portal",
    "規劃",
    "許可",
-   "獲取門戶許可檔案"
+   "獲取入口網站許可檔案"
   ],
   "included": true
  },
@@ -911,7 +911,7 @@
    "ArcGIS Enterprise 與 Portal",
    "規劃",
    "許可",
-   "分配使用者型別擴充套件模組許可簡介"
+   "分配使用者類型擴充套件模組許可簡介"
   ],
   "included": true
  },
@@ -993,7 +993,7 @@
    "規劃",
    "架構策略",
    "自動化",
-   "門戶的自動解決方案"
+   "入口網站的自動解決方案"
   ],
   "included": true
  },
@@ -1605,7 +1605,7 @@
    "部署指南",
    "部署單個元件",
    "部署 Portal for ArcGIS",
-   "配置高可用性門戶"
+   "配置高可用性入口網站"
   ],
   "included": true
  },
@@ -1645,7 +1645,7 @@
    "部署指南",
    "部署單個元件",
    "部署 Portal for ArcGIS",
-   "使用門戶 ArcGIS Web Adaptor 的非預設埠"
+   "使用入口網站 ArcGIS Web Adaptor 的非預設埠"
   ],
   "included": true
  },
@@ -1665,7 +1665,7 @@
    "部署指南",
    "部署單個元件",
    "部署 Portal for ArcGIS",
-   "將您的門戶與反向代理或負載均衡器整合"
+   "將您的入口網站與反向代理或負載均衡器整合"
   ],
   "included": true
  },
@@ -1991,7 +1991,7 @@
    "部署指南",
    "部署單個元件",
    "部署 ArcGIS Server 站點",
-   "將 ArcGIS Server 計算機新增到站點中"
+   "將 ArcGIS Server 電腦新增到站點中"
   ],
   "included": true
  },
@@ -2011,7 +2011,7 @@
    "部署指南",
    "部署單個元件",
    "部署 ArcGIS Server 站點",
-   "在高階場景中配置 ArcGIS Server"
+   "在進階場景中配置 ArcGIS Server"
   ],
   "included": true
  },
@@ -2191,7 +2191,7 @@
    "部署指南",
    "部署單個元件",
    "部署 ArcGIS Data Store",
-   "將計算機新增至 ArcGIS Data Store 型別"
+   "將電腦新增至 ArcGIS Data Store 類型"
   ],
   "included": true
  },
@@ -2451,7 +2451,7 @@
    "部署",
    "部署指南",
    "使用 AWS 工具部署",
-   "將 Amazon S3 用於門戶內容目錄"
+   "將 Amazon S3 用於入口網站內容目錄"
   ],
   "included": true
  },
@@ -2469,7 +2469,7 @@
    "部署",
    "部署指南",
    "使用 AWS 工具部署",
-   "啟動執行 ArcGIS Server 的 EC2 例項"
+   "啟動執行 ArcGIS Server 的 EC2 實例"
   ],
   "included": true
  },
@@ -2505,7 +2505,7 @@
    "部署",
    "部署指南",
    "使用 AWS 工具部署",
-   "分配 Amazon 彈性 IP 並將其關聯至例項"
+   "分配 Amazon 彈性 IP 並將其關聯至實例"
   ],
   "included": true
  },
@@ -2557,7 +2557,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "配置安全性和身份驗證",
-   "門戶身份驗證配置"
+   "入口網站身份驗證配置"
   ],
   "included": true
  },
@@ -2573,7 +2573,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "配置安全性和身份驗證",
-   "將門戶與 LDAP 和門戶層身份驗證配合使用"
+   "將入口網站與 LDAP 和入口網站層身份驗證配合使用"
   ],
   "included": true
  },
@@ -2591,7 +2591,7 @@
    "部署",
    "配置安全性和身份驗證",
    "配置 Web 層身份驗證",
-   "設定門戶和聯合伺服器以使用 Windows 賬戶"
+   "設定入口網站和聯合伺服器以使用 Windows 帳戶"
   ],
   "included": true
  },
@@ -2769,7 +2769,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "配置安全性和身份驗證",
-   "配置 OpenID Connect 登入賬戶"
+   "配置 OpenID Connect 登入帳戶"
   ],
   "included": true
  },
@@ -2801,7 +2801,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "配置安全性和身份驗證",
-   "配置組織賬戶的自動註冊"
+   "配置組織帳戶的自動註冊"
   ],
   "included": true
  },
@@ -3217,7 +3217,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "遷移策略",
-   "將 ArcGIS Data Store 從一個驅動器移動到同一臺計算機上的另一個驅動器"
+   "將 ArcGIS Data Store 從一個驅動器移動到同一臺電腦上的另一個驅動器"
   ],
   "included": true
  },
@@ -3233,7 +3233,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "遷移策略",
-   "將 ArcGIS Data Store 單例項安裝移至另一個計算機"
+   "將 ArcGIS Data Store 單實例安裝移至另一個電腦"
   ],
   "included": true
  },
@@ -3249,7 +3249,7 @@
    "ArcGIS Enterprise 與 Portal",
    "部署",
    "遷移策略",
-   "將高可用性 ArcGIS Data Store 移至另一組計算機"
+   "將高可用性 ArcGIS Data Store 移至另一組電腦"
   ],
   "included": true
  },
@@ -3389,7 +3389,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "配置組織",
-   "配置相簿"
+   "配置圖庫"
   ],
   "included": true
  },
@@ -3537,7 +3537,7 @@
    "管理",
    "配置組織",
    "地理編碼",
-   "配置門戶以獲取方向"
+   "配置入口網站以獲取方向"
   ],
   "included": true
  },
@@ -3969,7 +3969,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "配置組織",
-   "設定高階門戶選項"
+   "設定進階入口網站選項"
   ],
   "included": true
  },
@@ -4001,7 +4001,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理訪問權限",
-   "向門戶新增成員"
+   "向入口網站新增成員"
   ],
   "included": true
  },
@@ -4017,7 +4017,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理訪問權限",
-   "使用者型別、角色和權限"
+   "使用者類型、角色和權限"
   ],
   "included": true
  },
@@ -4033,7 +4033,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理訪問權限",
-   "使用者型別"
+   "使用者類型"
   ],
   "included": true
  },
@@ -4161,7 +4161,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理訪問權限",
-   "無可用管理員賬戶時恢復門戶"
+   "無可用管理員帳戶時恢復入口網站"
   ],
   "included": true
  },
@@ -4177,7 +4177,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理訪問權限",
-   "刪除初始管理員賬戶"
+   "刪除初始管理員帳戶"
   ],
   "included": true
  },
@@ -4193,7 +4193,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理訪問權限",
-   "識別非活動域賬戶"
+   "識別非活動域帳戶"
   ],
   "included": true
  },
@@ -4577,7 +4577,7 @@
    "管理",
    "觀察組織",
    "監控日誌",
-   "指定門戶日誌設定"
+   "指定入口網站日誌設定"
   ],
   "included": true
  },
@@ -4903,7 +4903,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "使用門戶 REST API"
+   "使用入口網站 REST API"
   ],
   "included": true
  },
@@ -4919,7 +4919,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "更改門戶內容目錄"
+   "更改入口網站內容目錄"
   ],
   "included": true
  },
@@ -4935,7 +4935,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "檢查門戶診斷"
+   "檢查入口網站診斷"
   ],
   "included": true
  },
@@ -4967,7 +4967,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "更改 Portal for ArcGIS 賬戶"
+   "更改 Portal for ArcGIS 帳戶"
   ],
   "included": true
  },
@@ -4983,7 +4983,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "本地化門戶"
+   "本地化入口網站"
   ],
   "included": true
  },
@@ -4999,7 +4999,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "將您的門戶配置為使用轉發代理伺服器"
+   "將您的入口網站配置為使用轉發代理伺服器"
   ],
   "included": true
  },
@@ -5015,7 +5015,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "常見管理任務",
-   "指定 Portal for ArcGIS 賬戶的區域設定"
+   "指定 Portal for ArcGIS 帳戶的區域設定"
   ],
   "included": true
  },
@@ -5191,7 +5191,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理伺服器",
-   "將 ArcGIS Server Services Directory 連線至門戶"
+   "將 ArcGIS Server Services Directory 連線至入口網站"
   ],
   "included": true
  },
@@ -5255,7 +5255,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理伺服器",
-   "在 Manager 中檢視計算機資訊"
+   "在 Manager 中檢視電腦資訊"
   ],
   "included": true
  },
@@ -5303,7 +5303,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理伺服器",
-   "從站點刪除 ArcGIS Server 計算機"
+   "從站點刪除 ArcGIS Server 電腦"
   ],
   "included": true
  },
@@ -5515,7 +5515,7 @@
    "管理",
    "管理伺服器",
    "站點模式",
-   "高階站點模式配置"
+   "進階站點模式配置"
   ],
   "included": true
  },
@@ -5695,7 +5695,7 @@
    "管理",
    "管理伺服器",
    "安全",
-   "更改 ArcGIS Server 賬戶"
+   "更改 ArcGIS Server 帳戶"
   ],
   "included": true
  },
@@ -5713,7 +5713,7 @@
    "管理",
    "管理伺服器",
    "安全",
-   "編輯主站點管理員賬戶"
+   "編輯主站點管理員帳戶"
   ],
   "included": true
  },
@@ -5751,7 +5751,7 @@
    "管理伺服器",
    "安全",
    "保護伺服器環境",
-   "停用主站點管理員賬戶"
+   "停用主站點管理員帳戶"
   ],
   "included": true
  },
@@ -6091,7 +6091,7 @@
    "管理伺服器",
    "安全",
    "複雜情況",
-   "在請求中排除 MIME 型別"
+   "在請求中排除 MIME 類型"
   ],
   "included": true
  },
@@ -6124,8 +6124,8 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
-   "GIS 服務的型別"
+   "服務類型",
+   "GIS 服務的類型"
   ],
   "included": true
  },
@@ -6143,7 +6143,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務"
   ],
@@ -6163,7 +6163,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "準備用於發布要素服務的資料"
   ],
@@ -6183,7 +6183,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "創作地圖以發布要素服務"
   ],
@@ -6203,7 +6203,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務發布選項"
   ],
@@ -6223,7 +6223,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "準備供離線使用的要素服務"
   ],
@@ -6243,7 +6243,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務和客戶端應用程式"
   ],
@@ -6263,7 +6263,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "使用離線地圖和分支版本化資料"
   ],
@@ -6283,7 +6283,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "離線地圖與傳統版本化資料"
   ],
@@ -6303,7 +6303,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "配置可編輯要素服務的預設 z 值"
   ],
@@ -6323,7 +6323,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "配置包含啟用了 m 值的圖層的可編輯要素服務"
   ],
@@ -6344,7 +6344,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務權限和編輯者追蹤",
    "要素服務權限和編輯者追蹤"
@@ -6366,7 +6366,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務權限和編輯者追蹤",
    "要素服務的編輯者權限"
@@ -6388,7 +6388,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務權限和編輯者追蹤",
    "要素服務的編輯者追蹤"
@@ -6410,7 +6410,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務權限和編輯者追蹤",
    "使用具有編輯者追蹤和要素服務的範圍"
@@ -6432,7 +6432,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "要素服務",
    "要素服務權限和編輯者追蹤",
    "要素服務基於所有權的訪問控制"
@@ -6452,7 +6452,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理編碼服務和定位器"
   ],
   "included": true
@@ -6471,7 +6471,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理資料服務",
    "地理資料服務"
   ],
@@ -6491,7 +6491,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理資料服務",
    "發布地理資料服務"
   ],
@@ -6511,7 +6511,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理資料服務",
    "地理資料服務使用方法"
   ],
@@ -6531,7 +6531,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "幾何服務",
    "什麼是幾何服務？"
   ],
@@ -6551,7 +6551,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "幾何服務",
    "在 ArcGIS Server Manager 中啟動幾何服務"
   ],
@@ -6571,7 +6571,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理處理服務",
    "使用地理處理服務"
   ],
@@ -6592,7 +6592,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理處理服務",
    "部署功能工具和 Python 包",
    "為 ArcGIS Server 部署自定義 Python 包"
@@ -6614,7 +6614,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地理處理服務",
    "部署功能工具和 Python 包",
    "為 ArcGIS Server 部署 R"
@@ -6635,7 +6635,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
    "影像服務的重要概念"
   ],
@@ -6655,7 +6655,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
    "準備影像服務"
   ],
@@ -6675,7 +6675,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
    "在 ArcGIS Pro 中發布影像服務"
   ],
@@ -6695,9 +6695,9 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
-   "影像服務引數"
+   "影像服務參數"
   ],
   "included": true
  },
@@ -6715,7 +6715,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
    "影像服務的資料儲存場景"
   ],
@@ -6735,7 +6735,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
    "使用柵格函式執行伺服器端處理"
   ],
@@ -6755,7 +6755,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "影像服務",
    "將影像作為切片地圖服務進行共享"
   ],
@@ -6775,7 +6775,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "KML 服務",
    "ArcGIS Server 中的 KML 支援"
   ],
@@ -6795,7 +6795,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "KML 服務",
    "檢視 KML 形式的服務"
   ],
@@ -6816,7 +6816,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "KML 服務",
    "管理 KML 網路連結",
    "管理 KML 網路連結"
@@ -6838,7 +6838,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "KML 服務",
    "管理 KML 網路連結",
    "從地圖服務建立 KML 網路連結"
@@ -6860,7 +6860,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "KML 服務",
    "管理 KML 網路連結",
    "將現有的 KML 網路連結上傳到 ArcGIS Server"
@@ -6881,7 +6881,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "地圖服務"
   ],
@@ -6901,7 +6901,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "使用地圖服務的常見理由"
   ],
@@ -6921,7 +6921,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "地圖服務中支援的功能"
   ],
@@ -6941,7 +6941,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "使用伺服器日誌排除地圖服務效能故障"
   ],
@@ -6961,7 +6961,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "提高地圖服務顯示效能"
   ],
@@ -6981,7 +6981,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "編輯地圖服務設定"
   ],
@@ -7002,7 +7002,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "啟用動態圖層",
    "動態圖層"
@@ -7024,7 +7024,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地圖服務",
    "啟用動態圖層",
    "在 Manager 中啟用地圖服務的動態圖層"
@@ -7045,7 +7045,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "ArcGIS Enterprise 中的 OGC 支援"
   ],
@@ -7066,7 +7066,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WCS 服務",
    "WCS 服務"
@@ -7088,7 +7088,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WCS 服務",
    "設定可用 WCS 服務屬性"
@@ -7110,7 +7110,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WCS 服務",
    "在 Web 瀏覽器中與 WCS 服務進行通訊"
@@ -7132,7 +7132,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WFS 服務",
    "WFS 服務"
@@ -7154,7 +7154,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WFS 服務",
    "設定 WFS 服務屬性"
@@ -7176,7 +7176,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WFS 服務",
    "在 Web 瀏覽器中與 WFS 服務進行通訊"
@@ -7198,7 +7198,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMS 服務",
    "WMS 服務"
@@ -7220,7 +7220,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMS 服務",
    "使用 WMS 服務可用屬性"
@@ -7242,7 +7242,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMS 服務",
    "對 WMS 服務使用“樣式化圖層描述符”"
@@ -7264,10 +7264,10 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMS 服務",
-   "在 WMS 請求中使用 layerDefs 引數過濾要素"
+   "在 WMS 請求中使用 layerDefs 參數過濾要素"
   ],
   "included": true
  },
@@ -7286,7 +7286,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMS 服務",
    "在 Web 瀏覽器中與 WMS 服務進行通訊"
@@ -7308,7 +7308,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMS 服務",
    "自定義 WMS GetFeatureInfo 響應"
@@ -7330,7 +7330,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WMTS 服務",
    "WMTS 服務"
@@ -7352,7 +7352,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WPS 服務",
    "WPS 服務"
@@ -7374,7 +7374,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WPS 服務",
    "可用 WPS 服務屬性"
@@ -7396,7 +7396,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WPS 服務",
    "在 Manager 中訪問 WPS 服務屬性"
@@ -7418,7 +7418,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "WPS 服務",
    "將外部功能檔案與 WPS 服務結合使用"
@@ -7440,7 +7440,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "OGC 要素",
    "使用 OGC 要素服務"
@@ -7462,7 +7462,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "OGC 要素",
    "在 Web 瀏覽器中與 OGC 要素服務進行通訊"
@@ -7483,7 +7483,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "OGC 服務",
    "在 Manager 中檢視 OGC 服務"
   ],
@@ -7503,7 +7503,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "路徑服務",
    "路徑服務"
   ],
@@ -7523,7 +7523,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "路徑服務",
    "發布路徑服務"
   ],
@@ -7543,7 +7543,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "路徑服務",
    "編輯路徑服務屬性"
   ],
@@ -7563,7 +7563,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "路徑服務",
    "更新即時流量資料"
   ],
@@ -7582,7 +7582,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "流服務"
   ],
   "included": true
@@ -7600,7 +7600,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "地形生成服務"
   ],
   "included": true
@@ -7618,7 +7618,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "追蹤網路服務"
   ],
   "included": true
@@ -7636,7 +7636,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "公共設施網路服務"
   ],
   "included": true
@@ -7654,7 +7654,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "向量切片服務"
   ],
   "included": true
@@ -7673,7 +7673,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "地圖快取"
   ],
@@ -7693,7 +7693,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "快取術語"
   ],
@@ -7713,9 +7713,9 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
-   "快取圖層型別"
+   "快取圖層類型"
   ],
   "included": true
  },
@@ -7753,7 +7753,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "建立快取內容時的注意事項"
   ],
@@ -7773,7 +7773,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "快取工具和用於快取的伺服器資源"
   ],
@@ -7794,7 +7794,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "影像服務快取",
    "什麼是影像服務快取？"
@@ -7816,7 +7816,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "影像服務快取",
    "快取影像服務建立"
@@ -7838,7 +7838,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "影像服務快取",
    "應用程式如何訪問和使用影像服務快取"
@@ -7860,7 +7860,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "影像服務快取",
    "將地圖服務快取轉換為影像服務快取"
@@ -7882,7 +7882,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "影像服務快取",
    "發布高程影像服務"
@@ -7903,7 +7903,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "高效快取"
   ],
@@ -7923,7 +7923,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "配置快取消耗"
   ],
@@ -7943,9 +7943,9 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
-   "顯示區域性快取"
+   "顯示局部快取"
   ],
   "included": true
  },
@@ -7963,7 +7963,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "匯出和匯入地圖快取"
   ],
@@ -7983,7 +7983,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "離線快取"
   ],
@@ -8003,7 +8003,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "地圖快取質量保證"
   ],
@@ -8023,7 +8023,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "在 ArcGIS Server Manager 中管理快取"
   ],
@@ -8043,7 +8043,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "將雲資料儲存為快取目錄"
   ],
@@ -8063,7 +8063,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "Amazon EC2 中的 Web 服務快取"
   ],
@@ -8083,7 +8083,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "複製快取"
   ],
@@ -8103,7 +8103,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "快取服務",
    "常見快取問題"
   ],
@@ -8123,7 +8123,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "列印服務",
    "在 Web 應用程式中列印"
   ],
@@ -8143,7 +8143,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "列印服務",
    "列印包含受保護服務的地圖"
   ],
@@ -8163,9 +8163,9 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "列印服務",
-   "Web 地圖高階列印"
+   "Web 地圖進階列印"
   ],
   "included": true
  },
@@ -8183,7 +8183,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "列印服務",
    "共享自定義佈局以從 ArcGIS Pro 中進行列印"
   ],
@@ -8203,7 +8203,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理服務",
-   "服務型別",
+   "服務類型",
    "列印服務",
    "ExportWebMap 規範"
   ],
@@ -8511,7 +8511,7 @@
    "管理",
    "管理服務",
    "使用服務",
-   "配置服務例項設定"
+   "配置服務實例設定"
   ],
   "included": true
  },
@@ -9283,7 +9283,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "管理系統資料儲存",
-   "更改關係儲存賬戶密碼"
+   "更改關係儲存帳戶密碼"
   ],
   "included": true
  },
@@ -9903,7 +9903,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "關於保護您的門戶"
+   "關於保護您的入口網站"
   ],
   "included": true
  },
@@ -9936,7 +9936,7 @@
    "管理",
    "管理伺服器",
    "安全",
-   "使用者賬戶鎖定策略"
+   "使用者帳戶鎖定策略"
   ],
   "included": true
  },
@@ -9952,7 +9952,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "掃描門戶以獲得安全性最佳做法"
+   "掃描入口網站以獲得安全性最佳做法"
   ],
   "included": true
  },
@@ -9984,7 +9984,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "將證書匯入到門戶"
+   "將證書匯入到入口網站"
   ],
   "included": true
  },
@@ -10000,7 +10000,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "將門戶配置為信任來自您的證書頒發機構的證書"
+   "將入口網站配置為信任來自您的證書頒發機構的證書"
   ],
   "included": true
  },
@@ -10064,7 +10064,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "禁止使用者建立內建門戶賬戶"
+   "禁止使用者建立內建入口網站帳戶"
   ],
   "included": true
  },
@@ -10080,7 +10080,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "限制對門戶的跨域請求"
+   "限制對入口網站的跨域請求"
   ],
   "included": true
  },
@@ -10112,7 +10112,7 @@
    "ArcGIS Enterprise 與 Portal",
    "管理",
    "保護組織安全",
-   "限制門戶的代理功能"
+   "限制入口網站的代理功能"
   ],
   "included": true
  },
@@ -11005,7 +11005,7 @@
    "ArcGIS Enterprise 與 Portal",
    "建立地圖與應用程式",
    "入門",
-   "賬戶",
+   "帳戶",
    "管理個人資料和設定"
   ],
   "included": true
@@ -11023,7 +11023,7 @@
    "ArcGIS Enterprise 與 Portal",
    "建立地圖與應用程式",
    "入門",
-   "賬戶",
+   "帳戶",
    "設定語言"
   ],
   "included": true
@@ -11200,7 +11200,7 @@
    "建立地圖與應用程式",
    "視覺化",
    "在地圖中檢視和使用資料",
-   "顯示錶格"
+   "顯示表格"
   ],
   "included": true
  },
@@ -11568,7 +11568,7 @@
    "建立地圖與應用程式",
    "視覺化",
    "搜尋",
-   "使用高階搜尋"
+   "使用進階搜尋"
   ],
   "included": true
  },
@@ -12910,7 +12910,7 @@
    "ArcGIS Enterprise 與 Portal",
    "建立地圖與應用程式",
    "建立場景",
-   "選擇全球或區域性場景"
+   "選擇全球或局部場景"
   ],
   "included": true
  },
@@ -13659,7 +13659,7 @@
    "建立地圖與應用程式",
    "建立場景",
    "更改圖層屬性",
-   "向場景新增自定義引數"
+   "向場景新增自定義參數"
   ],
   "included": true
  },
@@ -13998,7 +13998,7 @@
    "ArcGIS Enterprise 與 Portal",
    "建立地圖與應用程式",
    "參考",
-   "使用 URL 引數建立和修改地圖"
+   "使用 URL 參數建立和修改地圖"
   ],
   "included": true
  },
@@ -14014,7 +14014,7 @@
    "ArcGIS Enterprise 與 Portal",
    "建立地圖與應用程式",
    "參考",
-   "在場景中使用 URL 引數"
+   "在場景中使用 URL 參數"
   ],
   "included": true
  },
@@ -14436,7 +14436,7 @@
    "分析",
    "工具",
    "查詢位置",
-   "對錶格中的位置進行地理編碼"
+   "對表格中的位置進行地理編碼"
   ],
   "included": true
  },
@@ -15192,7 +15192,7 @@
    "分析",
    "工具",
    "分析地形",
-   "表面引數"
+   "表面參數"
   ],
   "included": true
  },
@@ -15318,7 +15318,7 @@
    "分析",
    "工具",
    "使用多維分析",
-   "查詢引數統計資訊"
+   "查詢參數統計資訊"
   ],
   "included": true
  },
@@ -18798,7 +18798,7 @@
    "分析",
    "柵格函式",
    "表面分析",
-   "表面引數函式"
+   "表面參數函式"
   ],
   "included": true
  },
@@ -18960,7 +18960,7 @@
    "分析",
    "分析概念",
    "分析地形",
-   "表面引數的工作原理"
+   "表面參數的工作原理"
   ],
   "included": true
  },
@@ -19392,7 +19392,7 @@
    "分析",
    "分析概念",
    "查詢位置概念",
-   "對錶格中的位置進行地理編碼的工作原理"
+   "對表格中的位置進行地理編碼的工作原理"
   ],
   "included": true
  },
@@ -20018,7 +20018,7 @@
    "ArcGIS Enterprise 與 Portal",
    "發布與共用",
    "新增項目",
-   "可以在門戶中新增的內容"
+   "可以在入口網站中新增的內容"
   ],
   "included": true
  },
@@ -20516,7 +20516,7 @@
    "發布與共用",
    "發布",
    "發布影像圖層",
-   "在 Linux 計算機上通過鑲嵌資料集發布影像服務"
+   "在 Linux 電腦上通過鑲嵌資料集發布影像服務"
   ],
   "included": true
  },
@@ -22055,20 +22055,6 @@
    "部署單個元件",
    "部署 Portal for ArcGIS",
    "管理您的組織"
-  ],
-  "included": true
- },
- {
-  "path": "enterprise/index.html",
-  "english": [
-   "ArcGIS Enterprise & Portal",
-   "Other",
-   "ArcGIS Enterprise (Windows and Linux)"
-  ],
-  "chapter": [
-   "ArcGIS Enterprise 與 Portal",
-   "其他",
-   "ArcGIS Enterprise（Windows 和 Linux）"
   ],
   "included": true
  }
