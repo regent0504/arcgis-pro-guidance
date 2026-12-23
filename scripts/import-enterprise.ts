@@ -68,6 +68,7 @@ const REPAIRS: Array<[RegExp, string]> = [
   [/捲(?![動雲起])/g, '卷'],
   [/乾管/g, '幹管'],
   [/釋出/g, '發布'],
+  [/托管/g, '託管'],
   [/併發布/g, '並發布'],
   [/許可權/g, '權限'],
   [/專案/g, '項目'], // 项目 is a portal "item", not a project

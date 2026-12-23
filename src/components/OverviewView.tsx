@@ -178,7 +178,7 @@ ${origin}/api/openapi.json
             {loading ? '—' : (stats?.report.official_pages ?? 0).toLocaleString('en-US')}
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            5 大核心章節 · 100% 索引覆蓋
+            6 大核心章節 · 100% 索引覆蓋
           </div>
         </div>
         <div className="bg-white p-5">
@@ -421,7 +421,7 @@ ${origin}/api/openapi.json
             </div>
 
             <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
-              資料來源涵蓋官方 3.7 繁體化正文、3.8 英文對照參數表，以及透過自動同步引擎即時更新的最新官方頁面。
+              資料來源涵蓋 ArcGIS Pro 官方 3.7 繁體化正文、3.8 英文對照參數表、ArcGIS Enterprise 官方文件，以及透過自動同步引擎即時更新的最新官方頁面。
             </div>
           </div>
         </div>
