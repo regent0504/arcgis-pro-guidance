@@ -152,3 +152,29 @@ test('generateLlmsTxtIndex includes standard llms.txt sections and chapter links
   assert.match(txt, /https:\/\/example\.run\.app\/llms\/tool-reference\.txt/);
   assert.match(txt, /16,567 pages/);
 });
+
+test('parseEsriHtmlToCards keeps lists, notes and platform variants on Enterprise pages', () => {
+  const { title, cards, detectedVersion } = parseEsriHtmlToCards({
+    html: `<html><head><meta name="version" content="12.2"></head><body><main><nav><ul><li>Nav</li></ul></nav>
+      <article><h1>Install</h1><ul><li><p>CSV</p></li><li data-pivot="os-linux"><p>Shapefile</p></li></ul>
+      <h2>Steps</h2><div class="alert"><h5>Note:</h5><p>Read first.</p></div>
+      <div data-pivot="os-windows"><ol><li><p>Open Setup.</p><ul><li><p>Run it</p></li></ul></li></ol></div>
+      <table><tr><th>Port</th><th>Use</th></tr><tr><td>7443</td><td><p>HTTPS</p></td></tr></table>
+      </article></main></body></html>`,
+    relativePath: 'enterprise/deploy/install.html',
+    sourceUrl: 'https://doc.esri.com/en/arcgis-enterprise/latest/deploy/install.html',
+    sourceEnUrl: 'https://doc.esri.com/en/arcgis-enterprise/latest/deploy/install.html',
+    language: 'en',
+  });
+  assert.equal(title, 'Install');
+  assert.equal(detectedVersion, '12.2');
+  assert.deepEqual(
+    cards.map((c) => [c.section, c.text ?? c.steps ?? c.values]),
+    [
+      ['Install', '- CSV\n- [Linux] Shapefile'],
+      ['Steps', 'Note: Read first.'],
+      ['Steps [Windows]', ['Open Setup.\n   - Run it']],
+      ['Steps', ['7443', 'HTTPS']],
+    ]
+  );
+});

@@ -12,7 +12,8 @@
     "build:cf": "vite build && tsx scripts/build-cloudflare.ts",
     "upload:r2": "tsx scripts/upload-r2.ts",
     "deploy:cf": "npm run build:cf && npm run upload:r2 && wrangler deploy",
-    "sync": "tsx scripts/run-sync.ts"
+    "sync": "tsx scripts/run-sync.ts",
+    "import:enterprise": "tsx scripts/import-enterprise.ts"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

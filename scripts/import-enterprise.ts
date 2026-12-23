@@ -2,10 +2,9 @@
  * Imports the official ArcGIS Enterprise documentation (which contains the Portal for ArcGIS
  * help since 12.1) from doc.esri.com into "JSONL 版/enterprise/".
  *
- *   npx tsx scripts/import-enterprise.ts            # full import
- *   npx tsx scripts/import-enterprise.ts --probe    # print the raw structure of a few pages
+ *   npm run import:enterprise
  *
- * Pages are discovered by following links that stay inside /en/arcgis-enterprise/latest/.
+ * Pages come from each section's table of contents, plus links that stay inside the doc set.
  * Each page uses Esri's Simplified Chinese edition, converted to Traditional Chinese, when one
  * exists, and the English original otherwise. The import refuses to replace an existing corpus
  * with a much smaller one, so an outage at Esri cannot wipe the chapter.
@@ -108,20 +107,216 @@ function extractLinks(html: string, pageUrl: string): string[] {
   return [...found];
 }
 
-async function probe(): Promise<void> {
-  for (const p of ['enterprise/share/publish-features.html', 'enterprise/deploy/web-adaptor/install-arcgis-web-adaptor.html']) {
-    for (const lang of ['en', 'zh-cn'] as const) {
-      const { status, html } = await fetchHtml(esriDocUrl(p, lang));
-      console.log(`\n===== ${lang} ${p} status=${status} bytes=${html.length} lang=${html.match(/<html[^>]*>/)?.[0]}`);
-      const $ = cheerio.load(html);
-      $('script:not([type="application/json"]), style, svg').remove();
-      if (lang === 'en') console.log($.html().replace(/\s+/g, ' ').slice(0, 45_000));
-      else console.log($('main').text().replace(/\s+/g, ' ').slice(0, 800));
-    }
-  }
+interface TocNode {
+  name?: string;
+  href?: string;
+  topicHref?: string;
+  items?: TocNode[];
 }
 
-if (process.argv.includes('--probe')) {
-  await probe();
-  process.exit(0);
+/** Reads one section's table of contents: page path → titles from the top level down to the page. */
+async function readToc(section: string, language: 'en' | 'zh-cn'): Promise<Map<string, string[]>> {
+  const url = `https://doc.esri.com/${language}/arcgis-enterprise/latest/${section}/toc.json`;
+  const trails = new Map<string, string[]>();
+  const res = await fetch(url, { signal: AbortSignal.timeout(20_000) }).catch(() => null);
+  if (!res?.ok) {
+    console.warn(`[enterprise] no table of contents at ${url} (${res?.status ?? 'unreachable'})`);
+    return trails;
+  }
+  const walk = (nodes: TocNode[], parents: string[]): void => {
+    for (const node of nodes) {
+      const trail = node.name ? [...parents, node.name.trim()] : parents;
+      const href = node.href ?? node.topicHref;
+      const rel = href ? normalizeEsriDocPath(new URL(href, url).toString()) : null;
+      if (rel?.startsWith(PREFIX) && !trails.has(rel)) trails.set(rel, trail);
+      if (node.items) walk(node.items, trail);
+    }
+  };
+  walk(((await res.json()) as TocNode).items ?? [], []);
+  return trails;
 }
+
+interface ImportedPage {
+  entry: CatalogEntry;
+  cards: DocCard[];
+  language: string;
+}
+
+const hasChinese = (text: string): boolean => /[\u4e00-\u9fff]/.test(text);
+
+function localizeCard(card: DocCard): DocCard {
+  const zh = (value: string): string => toTraditional(value);
+  return {
+    ...card,
+    section: zh(card.section),
+    ...(card.text !== undefined && { text: card.kind === '程式或語法' ? card.text : zh(card.text) }),
+    ...(card.steps && { steps: card.steps.map(zh) }),
+    ...(card.headers && { headers: card.headers.map(zh) }),
+    ...(card.values && { values: card.values.map(zh) }),
+  };
+}
+
+function buildPage(
+  rel: string,
+  html: { en: string; zh: string },
+  toc: { en: Map<string, string[]>; zh: Map<string, string[]> }
+): ImportedPage | null {
+  const sourceEnUrl = esriDocUrl(rel);
+  const parse = (language: 'en' | 'zh-cn') =>
+    parseEsriHtmlToCards({
+      html: language === 'en' ? html.en : html.zh,
+      relativePath: rel,
+      sourceUrl: esriDocUrl(rel, language),
+      sourceEnUrl,
+      language,
+    });
+
+  const en = parse('en');
+  const zh = html.zh ? parse('zh-cn') : null;
+  // Untranslated pages are served in English under /zh-cn/ as well.
+  const translated = zh !== null && zh.cards.some((c) => hasChinese(c.text ?? c.steps?.join('') ?? ''));
+  const cards = translated ? zh.cards.map(localizeCard) : en.cards;
+  if (cards.length === 0) return null;
+
+  const titleZh = translated ? toTraditional(zh.title) : en.title;
+  const [sectionEn, sectionZh] = SECTIONS[rel.split('/')[1]] ?? ['Other', '其他'];
+  const english = ['ArcGIS Enterprise & Portal', sectionEn, ...(toc.en.get(rel) ?? []).slice(0, -1), en.title];
+  const chapter = [
+    'ArcGIS Enterprise 與 Portal',
+    sectionZh,
+    ...(toc.zh.get(rel) ?? toc.en.get(rel) ?? []).slice(0, -1).map(toTraditional),
+    titleZh,
+  ];
+  const idPrefix = crypto.createHash('sha1').update(rel).digest('hex').slice(0, 18);
+  return {
+    entry: { path: rel, english, chapter, included: true },
+    cards: cards.map((card, i) => ({
+      ...card,
+      id: `${idPrefix}-${i + 1}`,
+      topic: titleZh,
+      english: en.title,
+      chapter: chapter.slice(0, -1),
+    })),
+    language: translated ? '官方中文轉繁體' : '官方英文原文',
+  };
+}
+
+function writeCorpus(pages: ImportedPage[], missing: string[]): void {
+  const count = (keys: string[]): Record<string, number> => {
+    const counts: Record<string, number> = {};
+    for (const key of keys) counts[key] = (counts[key] ?? 0) + 1;
+    return counts;
+  };
+  const cards = pages.flatMap((p) => p.cards);
+  const report: CollectionReport = {
+    official_pages: pages.length + missing.length,
+    indexed_pages: pages.length,
+    cards: cards.length,
+    by_chapter: { enterprise: pages.length },
+    by_type: count(cards.map((c) => c.kind)),
+    by_language: count(pages.map((p) => p.language)),
+    missing,
+    excluded: [],
+    content_pages: pages.length,
+    sdk_member_urls: 0,
+  };
+
+  const reportFile = path.join(OUT_DIR, '收錄報告.json');
+  if (fs.existsSync(reportFile)) {
+    const before = (JSON.parse(fs.readFileSync(reportFile, 'utf8')) as CollectionReport).indexed_pages;
+    if (pages.length < before * MIN_SIZE_RATIO) {
+      throw new Error(`Only ${pages.length} pages found, ${before} before; keeping the existing corpus.`);
+    }
+  }
+
+  fs.rmSync(OUT_DIR, { recursive: true, force: true });
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  let shard: string[] = [];
+  let bytes = 0;
+  let index = 1;
+  const flush = (): void => {
+    if (shard.length === 0) return;
+    fs.writeFileSync(path.join(OUT_DIR, `${String(index++).padStart(3, '0')}.jsonl`), shard.join(''));
+    shard = [];
+    bytes = 0;
+  };
+  for (const page of pages) {
+    // A page never spans two shards, so it can be read with one byte range.
+    const block = page.cards.map((c) => `${JSON.stringify(c)}\n`).join('');
+    const size = Buffer.byteLength(block);
+    if (bytes + size > MAX_SHARD_BYTES) flush();
+    shard.push(block);
+    bytes += size;
+  }
+  flush();
+  fs.writeFileSync(path.join(OUT_DIR, '目錄.json'), JSON.stringify(pages.map((p) => p.entry), null, 1));
+  fs.writeFileSync(reportFile, JSON.stringify(report, null, 2));
+  console.log(`[enterprise] ${JSON.stringify({ ...report, missing: missing.length })}`);
+}
+
+async function main(): Promise<void> {
+  const toc = { en: new Map<string, string[]>(), zh: new Map<string, string[]>() };
+  for (const section of Object.keys(SECTIONS)) {
+    for (const [rel, trail] of await readToc(section, 'en')) toc.en.set(rel, trail);
+    for (const [rel, trail] of await readToc(section, 'zh-cn')) toc.zh.set(rel, trail);
+  }
+  console.log(`[enterprise] table of contents: ${toc.en.size} pages (en), ${toc.zh.size} (zh-cn)`);
+
+  const seen = new Set<string>([...toc.en.keys(), ...SEEDS]);
+  const queue = [...seen];
+  const pages = new Map<string, ImportedPage>();
+  const failed: string[] = [];
+  const gone: string[] = [];
+  let active = 0;
+
+  const worker = async (): Promise<void> => {
+    while (queue.length > 0 || active > 0) {
+      const rel = queue.shift();
+      if (!rel) {
+        await new Promise((r) => setTimeout(r, 100));
+        continue;
+      }
+      active++;
+      try {
+        const [en, zh] = await Promise.all([
+          fetchHtml(esriDocUrl(rel)),
+          fetchHtml(esriDocUrl(rel, 'zh-cn')),
+        ]);
+        if (!en.html) {
+          gone.push(`${rel} (HTTP ${en.status})`);
+          continue;
+        }
+        for (const link of extractLinks(en.html, esriDocUrl(rel))) {
+          if (seen.has(link)) continue;
+          if (seen.size >= MAX_PAGES) throw new Error(`More than ${MAX_PAGES} pages discovered`);
+          seen.add(link);
+          queue.push(link);
+        }
+        const page = buildPage(rel, { en: en.html, zh: zh.html }, toc);
+        if (page) pages.set(rel, page);
+        else gone.push(`${rel} (no content)`);
+      } catch (err) {
+        failed.push(rel);
+        console.warn(`[enterprise] failed ${rel}: ${err instanceof Error ? err.message : err}`);
+      } finally {
+        active--;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+  console.log(`[enterprise] skipped ${gone.length} dead or empty links:\n  ${gone.sort().join('\n  ')}`);
+  if (failed.length > seen.size * MAX_FAILED_RATIO) {
+    throw new Error(`${failed.length} of ${seen.size} pages failed; keeping the existing corpus.`);
+  }
+  // Table-of-contents order first, then the remaining pages by path, so reruns give small diffs.
+  const order = new Map([...toc.en.keys()].map((rel, i) => [rel, i]));
+  const sorted = [...pages.values()].sort(
+    (a, b) =>
+      (order.get(a.entry.path) ?? Infinity) - (order.get(b.entry.path) ?? Infinity) ||
+      a.entry.path.localeCompare(b.entry.path)
+  );
+  writeCorpus(sorted, failed.sort());
+}
+
+await main();

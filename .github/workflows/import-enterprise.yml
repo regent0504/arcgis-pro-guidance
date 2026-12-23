@@ -1,9 +1,12 @@
 name: Import ArcGIS Enterprise docs
 
 on:
+  schedule:
+    - cron: '30 18 * * 0' # Mondays, 02:30 Taiwan time, before the daily deploy
+  workflow_dispatch:
   push:
     branches: [claude/project-thread-mmxb3i]
-    paths: [scripts/import-enterprise.ts]
+    paths: [scripts/import-enterprise.ts, src/lib/docFormatter.ts]
 
 permissions:
   contents: write
@@ -11,12 +14,29 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
-      - run: npx tsx scripts/import-enterprise.ts --probe
+
+      - run: npm run import:enterprise
+
+      # The next daily sync-and-deploy run publishes the refreshed pages.
+      - name: Commit refreshed pages
+        run: |
+          git add "JSONL 版/enterprise"
+          if git diff --cached --quiet; then
+            echo "No page content changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(import): refresh ArcGIS Enterprise docs from doc.esri.com"
+          git pull --rebase
+          git push
