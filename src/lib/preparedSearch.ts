@@ -1,6 +1,6 @@
 import type { CatalogEntry, ChapterKey, SdkMember, SearchResultItem } from './types';
 import { tokenizeQuery, type SearchQueryOptions } from './corpusSearch';
-import { extractChapterFromPath } from './urlSafety';
+import { esriDocUrl, extractChapterFromPath } from './urlSafety';
 
 /**
  * Catalog search with all lowercase haystacks computed once up front.
@@ -130,7 +130,7 @@ export class PreparedCatalogIndex {
         titleEn: override?.titleEn || this.titleEn[i],
         breadcrumbsZh: e.chapter,
         breadcrumbsEn: e.english,
-        sourceEnUrl: `https://doc.esri.com/en/arcgis-pro/latest/${e.path}`,
+        sourceEnUrl: esriDocUrl(e.path),
         score,
         matchedFields: fields,
         isLiveOverride: Boolean(override),

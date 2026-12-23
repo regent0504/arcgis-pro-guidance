@@ -1,10 +1,10 @@
-// Cloudflare Workers config for the ArcGIS Pro Docs AI Gateway.
+// Cloudflare Workers config for the ArcGIS Docs AI Gateway.
 // Build first:  npm run build:cf   (vite → dist/, corpus indexes → .cloudflare/)
 // Local test:   npx wrangler dev
 // Deploy:       npm run deploy:cf  (uploads R2 objects, then deploys the Worker)
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "arcgis-pro-guidance",
+  "name": "arcgis-guidance",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },

@@ -75,7 +75,7 @@ async function streamLlmsBundle(
   });
 
   const headerLines = [
-    '# ArcGIS Pro Documentation — Full AI Context Bundle (llms-full.txt)',
+    '# ArcGIS Pro & ArcGIS Enterprise Documentation — Full AI Context Bundle (llms-full.txt)',
     '',
     `- Source Gateway: ${baseUrl}`,
     `- Chapter Filter: ${chapter}`,

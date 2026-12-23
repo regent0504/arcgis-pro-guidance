@@ -33,7 +33,7 @@ Cloudflare 上的 API 是**唯讀**的：`/api/sync/*` 的寫入操作會回 501
 
 5. **第一次部署**
    GitHub repo → Actions → 「Sync Esri docs and deploy to Cloudflare」→ Run workflow。
-   完成後網址會是 `https://arcgis-pro-guidance.<你的子網域>.workers.dev`。
+   完成後網址會是 `https://arcgis-guidance.<你的子網域>.workers.dev`。
 
 6. （可選）綁定自訂網域後，把 `wrangler.jsonc` 裡的 `PUBLIC_BASE_URL` 設成該網域。
 

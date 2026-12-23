@@ -18,7 +18,7 @@ type TabKey = 'overview' | 'explorer' | 'playground' | 'sync';
 
 const NAV_ITEMS: Array<{ key: TabKey; label: string; subtitle: string }> = [
   { key: 'overview', label: '總覽與 llms.txt', subtitle: 'AI 入口端點與快速串接' },
-  { key: 'explorer', label: '文件知識庫檢索', subtitle: '16,567 頁正文與 SDK 索引' },
+  { key: 'explorer', label: '文件知識庫檢索', subtitle: 'Pro、Portal 正文與 SDK 索引' },
   { key: 'playground', label: 'API 測試台', subtitle: '結構化查詢與 Markdown 預覽' },
   { key: 'sync', label: '自動同步引擎', subtitle: 'Esri 官方更新比對與排程' },
 ];

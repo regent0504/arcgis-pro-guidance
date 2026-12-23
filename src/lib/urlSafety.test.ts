@@ -63,3 +63,12 @@ test('buildSafeEsriUrl builds canonical URLs and extractChapterFromPath maps cha
   assert.equal(extractChapterFromPath('tool-reference/analysis/buffer.html'), 'tool-reference');
   assert.equal(extractChapterFromPath('get-started/get-started.html'), 'get-started');
 });
+
+test('ArcGIS Enterprise pages map between the enterprise/ prefix and official URLs', () => {
+  const url = 'https://doc.esri.com/en/arcgis-enterprise/latest/share/publish-features.html';
+  assert.equal(normalizeEsriDocPath(`${url}?pivots=os-windows#top`), 'enterprise/share/publish-features.html');
+  assert.equal(buildSafeEsriUrl('enterprise/share/publish-features.html', 'en'), url);
+  assert.equal(isAllowedEsriFetchUrl(url), true);
+  assert.equal(extractChapterFromPath('enterprise/share/publish-features.html'), 'enterprise');
+  assert.equal(normalizeEsriDocPath('https://doc.esri.com/en/arcgis-online/latest/share/x.html'), null);
+});

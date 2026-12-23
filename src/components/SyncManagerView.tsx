@@ -496,7 +496,7 @@ export function SyncManagerView({ onStatsChanged }: SyncManagerViewProps) {
 
         {!statusData || statusData.overrides.length === 0 ? (
           <div className="px-5 py-8 text-center text-sm text-slate-500">
-            目前尚無即時覆寫頁面，所有 API 回應皆直接由既有的 16,567 頁離線語料庫提供服務。
+            目前尚無即時覆寫頁面，所有 API 回應皆直接由既有的離線語料庫提供服務。
           </div>
         ) : (
           <div className="overflow-x-auto">

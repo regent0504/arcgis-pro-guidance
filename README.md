@@ -1,6 +1,6 @@
 # ArcGIS Pro Docs AI Gateway
 
-**[開啟正式站](https://arcgis-pro-guidance.regent0504.workers.dev/)** · [AI 文件索引](https://arcgis-pro-guidance.regent0504.workers.dev/llms.txt) · [OpenAPI 3.1](https://arcgis-pro-guidance.regent0504.workers.dev/api/openapi.json)
+**[開啟正式站](https://arcgis-guidance.regent0504.workers.dev/)** · [AI 文件索引](https://arcgis-guidance.regent0504.workers.dev/llms.txt) · [OpenAPI 3.1](https://arcgis-guidance.regent0504.workers.dev/api/openapi.json)
 
 這個專案將 Esri 的 ArcGIS Pro 說明文件整理成可用繁體中文或英文搜尋的知識庫，並提供 Markdown 與 JSON，方便 AI 助理、IDE 或腳本擷取單篇文件。內容涵蓋入門、應用程式說明、地理處理工具、ArcPy 與 ArcGIS Pro SDK for .NET。
 
@@ -16,15 +16,15 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| [`/llms.txt`](https://arcgis-pro-guidance.regent0504.workers.dev/llms.txt) | AI 文件索引，包含章節、代表性文件與 API 入口。 |
-| [`/llms-full.txt`](https://arcgis-pro-guidance.regent0504.workers.dev/llms-full.txt) | 全量 Markdown。可用 `chapter` 選章節，或用 `q`、`limit` 取得篩選版本。正式站的篩選版本每次最多 40 頁。 |
-| [`/api/search`](https://arcgis-pro-guidance.regent0504.workers.dev/api/search?q=Buffer&limit=5) | 用 `q` 搜尋中英文關鍵字或錯誤碼。支援 `chapter`、`limit` 及 `offset`。 |
-| [`/api/page`](https://arcgis-pro-guidance.regent0504.workers.dev/api/page?path=tool-reference%2Fanalysis%2Fbuffer.html&format=markdown) | 使用搜尋結果的 `path` 取得單頁。預設回傳 JSON，`format=markdown` 回傳 Markdown。 |
-| [`/api/sdk`](https://arcgis-pro-guidance.regent0504.workers.dev/api/sdk?q=EditOperation&limit=5) | 按類別、方法或屬性搜尋 ArcGIS Pro SDK for .NET，取得對應的官方文件連結。 |
-| [`/api/chapters`](https://arcgis-pro-guidance.regent0504.workers.dev/api/chapters) · [`/api/stats`](https://arcgis-pro-guidance.regent0504.workers.dev/api/stats) | 查詢章節、文件數量與語料統計。 |
-| [`/api/openapi.json`](https://arcgis-pro-guidance.regent0504.workers.dev/api/openapi.json) | OpenAPI 3.1 規格，供支援 OpenAPI 的工具讀取。 |
+| [`/llms.txt`](https://arcgis-guidance.regent0504.workers.dev/llms.txt) | AI 文件索引，包含章節、代表性文件與 API 入口。 |
+| [`/llms-full.txt`](https://arcgis-guidance.regent0504.workers.dev/llms-full.txt) | 全量 Markdown。可用 `chapter` 選章節，或用 `q`、`limit` 取得篩選版本。正式站的篩選版本每次最多 40 頁。 |
+| [`/api/search`](https://arcgis-guidance.regent0504.workers.dev/api/search?q=Buffer&limit=5) | 用 `q` 搜尋中英文關鍵字或錯誤碼。支援 `chapter`、`limit` 及 `offset`。 |
+| [`/api/page`](https://arcgis-guidance.regent0504.workers.dev/api/page?path=tool-reference%2Fanalysis%2Fbuffer.html&format=markdown) | 使用搜尋結果的 `path` 取得單頁。預設回傳 JSON，`format=markdown` 回傳 Markdown。 |
+| [`/api/sdk`](https://arcgis-guidance.regent0504.workers.dev/api/sdk?q=EditOperation&limit=5) | 按類別、方法或屬性搜尋 ArcGIS Pro SDK for .NET，取得對應的官方文件連結。 |
+| [`/api/chapters`](https://arcgis-guidance.regent0504.workers.dev/api/chapters) · [`/api/stats`](https://arcgis-guidance.regent0504.workers.dev/api/stats) | 查詢章節、文件數量與語料統計。 |
+| [`/api/openapi.json`](https://arcgis-guidance.regent0504.workers.dev/api/openapi.json) | OpenAPI 3.1 規格，供支援 OpenAPI 的工具讀取。 |
 
-**分章節全文** · [入門指南](https://arcgis-pro-guidance.regent0504.workers.dev/llms/get-started.txt) · [應用程式說明](https://arcgis-pro-guidance.regent0504.workers.dev/llms/help.txt) · [地理處理工具參考](https://arcgis-pro-guidance.regent0504.workers.dev/llms/tool-reference.txt) · [ArcPy](https://arcgis-pro-guidance.regent0504.workers.dev/llms/arcpy.txt) · [.NET SDK](https://arcgis-pro-guidance.regent0504.workers.dev/llms/sdk.txt)
+**分章節全文** · [入門指南](https://arcgis-guidance.regent0504.workers.dev/llms/get-started.txt) · [應用程式說明](https://arcgis-guidance.regent0504.workers.dev/llms/help.txt) · [地理處理工具參考](https://arcgis-guidance.regent0504.workers.dev/llms/tool-reference.txt) · [ArcPy](https://arcgis-guidance.regent0504.workers.dev/llms/arcpy.txt) · [.NET SDK](https://arcgis-guidance.regent0504.workers.dev/llms/sdk.txt)
 
 ### 範例：查找 Buffer 工具
 
@@ -32,13 +32,13 @@
 
 ```bash
 curl --fail --silent --show-error --get \
-  'https://arcgis-pro-guidance.regent0504.workers.dev/api/search' \
+  'https://arcgis-guidance.regent0504.workers.dev/api/search' \
   --data-urlencode 'q=緩衝區' \
   --data-urlencode 'chapter=tool-reference' \
   --data-urlencode 'limit=5'
 
 curl --fail --silent --show-error --get \
-  'https://arcgis-pro-guidance.regent0504.workers.dev/api/page' \
+  'https://arcgis-guidance.regent0504.workers.dev/api/page' \
   --data-urlencode 'path=tool-reference/analysis/buffer.html' \
   --data-urlencode 'format=markdown'
 ```

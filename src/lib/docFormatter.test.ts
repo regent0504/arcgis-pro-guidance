@@ -147,7 +147,7 @@ test('generateLlmsTxtIndex includes standard llms.txt sections and chapter links
     lastSyncAt: '2026-11-26T12:00:00Z',
   });
 
-  assert.match(txt, /^# ArcGIS Pro Documentation/);
+  assert.match(txt, /^# ArcGIS Pro & ArcGIS Enterprise Documentation/);
   assert.match(txt, /https:\/\/example\.run\.app\/llms-full\.txt/);
   assert.match(txt, /https:\/\/example\.run\.app\/llms\/tool-reference\.txt/);
   assert.match(txt, /16,567 pages/);

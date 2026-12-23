@@ -25,7 +25,7 @@ interface ExplorerViewProps {
 type SearchScope = 'docs' | 'sdk';
 type InspectorFormat = 'cards' | 'markdown' | 'json';
 
-const QUICK_QUERIES = ['Buffer', '緩衝區', '000732', 'FerrousMinerals', 'Project'];
+const QUICK_QUERIES = ['Buffer', '緩衝區', '000732', 'FerrousMinerals', '發布', 'Portal'];
 const QUICK_SDK_QUERIES = ['EditOperation', 'MapView', 'Geodatabase', 'FeatureLayer'];
 
 export function ExplorerView({ initialChapter = 'all', onStatsChanged }: ExplorerViewProps) {
@@ -204,7 +204,7 @@ export function ExplorerView({ initialChapter = 'all', onStatsChanged }: Explore
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              文件知識庫 (16,567)
+              文件知識庫
             </button>
             <button
               type="button"
@@ -227,7 +227,7 @@ export function ExplorerView({ initialChapter = 'all', onStatsChanged }: Explore
           {/* Search input */}
           <div className="relative flex-1 lg:max-w-xl">
             <label htmlFor="explorer-search-input" className="sr-only">
-              搜尋 ArcGIS Pro 文件或 SDK 成員
+              搜尋 ArcGIS 文件或 SDK 成員
             </label>
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
@@ -422,7 +422,7 @@ export function ExplorerView({ initialChapter = 'all', onStatsChanged }: Explore
               <div className="p-8 text-sm text-red-700">載入失敗：{pageError}</div>
             ) : !pageDetail ? (
               <div className="p-10 text-center text-sm text-slate-500">
-                請從左側選擇任一 ArcGIS Pro 官方文件頁面以檢視結構化卡片與 AI Markdown 輸出。
+                請從左側選擇任一 Esri 官方文件頁面以檢視結構化卡片與 AI Markdown 輸出。
               </div>
             ) : (
               <div>

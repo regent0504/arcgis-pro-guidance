@@ -163,7 +163,7 @@ async function main(): Promise<void> {
   const chapterFds = new Map<ChapterKey, number>();
   const header = (scope: string, count: number) =>
     [
-      `# ArcGIS Pro Documentation — Full AI Context Bundle (${scope})`,
+      `# ArcGIS Pro & ArcGIS Enterprise Documentation — Full AI Context Bundle (${scope})`,
       '',
       `- Included Pages: ${count.toLocaleString('en-US')}`,
       `- Corpus Coverage: ${store.report.official_pages.toLocaleString('en-US')} pages, ${store.report.cards.toLocaleString('en-US')} cards`,

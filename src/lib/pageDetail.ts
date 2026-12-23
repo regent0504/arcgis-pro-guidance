@@ -1,6 +1,6 @@
 import type { CatalogEntry, DocCard, PageDetail, SyncPageOverride } from './types';
 import { formatPageAsLlmMarkdown } from './markdownFormat';
-import { extractChapterFromPath } from './urlSafety';
+import { esriDocUrl, extractChapterFromPath } from './urlSafety';
 
 /**
  * Builds a full PageDetail from catalog metadata, base corpus cards and an optional
@@ -39,7 +39,7 @@ export function buildPageDetail(params: {
   const sourceEnUrl =
     override?.sourceEnUrl ||
     cards[0]?.source_en ||
-    `https://doc.esri.com/en/arcgis-pro/latest/${relPath}`;
+    esriDocUrl(relPath);
   const sourceUrl = override?.sourceUrl || cards[0]?.source || sourceEnUrl;
   const contentVersion = cards[0]?.content_version || (override ? 'live-sync' : '3.7');
 
@@ -91,6 +91,10 @@ const FEATURED_PAGE_PATHS = [
   'arcpy/get-started/what-is-arcpy-.htm',
   'arcpy/spatial-analyst/ferrousminerals.html',
   'sdk/index.html',
+  'enterprise/plan/what-is-portal-for-arcgis-.html',
+  'enterprise/share/publishing-in-arcgis-enterprise.html',
+  'enterprise/share/publish-features.html',
+  'enterprise/administer/roles.html',
 ];
 
 /**

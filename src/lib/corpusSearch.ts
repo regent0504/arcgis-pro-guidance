@@ -1,5 +1,5 @@
 import type { CatalogEntry, ChapterKey, SdkMember, SearchResultItem } from './types';
-import { extractChapterFromPath } from './urlSafety';
+import { esriDocUrl, extractChapterFromPath } from './urlSafety';
 
 export interface SearchQueryOptions {
   query: string;
@@ -52,7 +52,7 @@ export function searchCatalogEntries(
         titleEn: override?.titleEn || titleEn,
         breadcrumbsZh: entry.chapter,
         breadcrumbsEn: entry.english,
-        sourceEnUrl: `https://doc.esri.com/en/arcgis-pro/latest/${entry.path}`,
+        sourceEnUrl: esriDocUrl(entry.path),
         score: override ? 10 : 1,
         matchedFields: [],
         isLiveOverride: Boolean(override),
@@ -120,7 +120,7 @@ export function searchCatalogEntries(
       titleEn: override?.titleEn || titleEn,
       breadcrumbsZh: entry.chapter,
       breadcrumbsEn: entry.english,
-      sourceEnUrl: `https://doc.esri.com/en/arcgis-pro/latest/${entry.path}`,
+      sourceEnUrl: esriDocUrl(entry.path),
       score,
       matchedFields: Array.from(matchedFields),
       isLiveOverride: Boolean(override),

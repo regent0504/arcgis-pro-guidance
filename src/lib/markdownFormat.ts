@@ -10,7 +10,7 @@ import {
 // Cloudflare Workers as well as the Node server and build scripts.
 
 /**
- * Formats a single ArcGIS Pro documentation page and its structured cards into
+ * Formats a single Esri documentation page and its structured cards into
  * clean, LLM-optimized Markdown (for /llms-full.txt and /api/page?format=markdown).
  */
 export function formatPageAsLlmMarkdown(params: {
@@ -139,13 +139,13 @@ export function generateLlmsTxtIndex(params: {
 }): string {
   const base = params.baseUrl.replace(/\/+$/, '');
   const lines: string[] = [
-    '# ArcGIS Pro Documentation (AI-Readable Gateway)',
+    '# ArcGIS Pro & ArcGIS Enterprise Documentation (AI-Readable Gateway)',
     '',
-    `> Structured AI-readable index and API gateway for official Esri ArcGIS Pro documentation (${params.report.official_pages.toLocaleString('en-US')} pages, ${params.report.cards.toLocaleString('en-US')} structured knowledge cards, and ${params.report.sdk_member_urls.toLocaleString('en-US')} .NET SDK members). Maintained with automated incremental sync against doc.esri.com.`,
+    `> Structured AI-readable index and API gateway for official Esri ArcGIS Pro and ArcGIS Enterprise (Portal for ArcGIS) documentation (${params.report.official_pages.toLocaleString('en-US')} pages, ${params.report.cards.toLocaleString('en-US')} structured knowledge cards, and ${params.report.sdk_member_urls.toLocaleString('en-US')} .NET SDK members). Maintained with automated incremental sync against doc.esri.com.`,
     '',
     '## Quick Access Endpoints',
     '',
-    `- [Full Corpus Stream (llms-full.txt)](${base}/llms-full.txt): Streaming Markdown bundle (supports ?chapter=get-started|help|tool-reference|arcpy|sdk&limit=N&q=keyword)`,
+    `- [Full Corpus Stream (llms-full.txt)](${base}/llms-full.txt): Streaming Markdown bundle (supports ?chapter=get-started|help|tool-reference|arcpy|sdk|enterprise&limit=N&q=keyword)`,
     `- [OpenAPI 3.1 Specification](${base}/api/openapi.json): Machine-readable API schema for AI agents and tool runners`,
     `- [Corpus Statistics JSON](${base}/api/stats): Coverage metrics, chapter counts, and sync freshness`,
     `- [Structured Search API](${base}/api/search?q=buffer&limit=10): Bilingual (Traditional Chinese + English) search across pages and tools`,

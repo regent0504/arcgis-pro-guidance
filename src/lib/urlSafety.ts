@@ -2,8 +2,16 @@ import { CHAPTER_KEYS, type ChapterKey } from './types';
 
 const ALLOWED_ESRI_HOSTS = new Set(['doc.esri.com', 'pro.arcgis.com']);
 
+/**
+ * Pages of the ArcGIS Enterprise (Portal for ArcGIS) doc set live under this local prefix:
+ * "enterprise/share/publish-features.html" is
+ * https://doc.esri.com/en/arcgis-enterprise/latest/share/publish-features.html.
+ * Every other path belongs to the ArcGIS Pro doc set.
+ */
+const ENTERPRISE_PREFIX = 'enterprise/';
+
 const SAFE_DOC_PATH_REGEX =
-  /^(get-started|help|tool-reference|arcpy|sdk)\/[a-zA-Z0-9._/-]+\.html$/;
+  /^(get-started|help|tool-reference|arcpy|sdk|enterprise)\/[a-zA-Z0-9._/-]+\.html$/;
 
 /**
  * Validates and normalizes an ArcGIS Pro documentation relative path
@@ -36,14 +44,15 @@ export function normalizeEsriDocPath(input: string): string | null {
       return null;
     }
 
-    // Match /en/arcgis-pro/latest/<path> or /zh-cn/arcgis-pro/3.7/<path>
+    // Match /en/arcgis-pro/latest/<path>, /zh-cn/arcgis-pro/3.7/<path> or the same for arcgis-enterprise
     const match = parsed.pathname.match(
-      /^\/(?:en|zh-cn|zh-hk|zh-tw)\/arcgis-pro\/(?:latest|\d+\.\d+)\/(.+)$/i
+      /^\/(?:en|zh-cn|zh-hk|zh-tw)\/(arcgis-pro|arcgis-enterprise)\/(?:latest|\d+\.\d+)\/(.+)$/i
     );
     if (!match) {
       return null;
     }
-    candidate = match[1];
+    candidate =
+      match[1].toLowerCase() === 'arcgis-enterprise' ? `${ENTERPRISE_PREFIX}${match[2]}` : match[2];
   }
 
   // Strip query string / fragment and leading slashes
@@ -67,6 +76,15 @@ export function normalizeEsriDocPath(input: string): string | null {
 }
 
 /**
+ * Official URL of a trusted corpus path. Does not validate: use buildSafeEsriUrl for user input.
+ */
+export function esriDocUrl(relativePath: string, language: 'en' | 'zh-cn' = 'en'): string {
+  return relativePath.startsWith(ENTERPRISE_PREFIX)
+    ? `https://doc.esri.com/${language}/arcgis-enterprise/latest/${relativePath.slice(ENTERPRISE_PREFIX.length)}`
+    : `https://doc.esri.com/${language}/arcgis-pro/latest/${relativePath}`;
+}
+
+/**
  * Builds a strictly allowlisted HTTPS Esri documentation URL from a normalized relative path.
  */
 export function buildSafeEsriUrl(
@@ -75,8 +93,7 @@ export function buildSafeEsriUrl(
 ): string | null {
   const normalized = normalizeEsriDocPath(relativePath);
   if (!normalized) return null;
-  const langSegment = language === 'zh-cn' ? 'zh-cn' : 'en';
-  const url = `https://doc.esri.com/${langSegment}/arcgis-pro/latest/${normalized}`;
+  const url = esriDocUrl(normalized, language);
   return isAllowedEsriFetchUrl(url) ? url : null;
 }
 
@@ -91,7 +108,7 @@ export function isAllowedEsriFetchUrl(rawUrl: string): boolean {
     const host = parsed.hostname.toLowerCase();
     if (!ALLOWED_ESRI_HOSTS.has(host)) return false;
     if (parsed.username || parsed.password || parsed.port) return false;
-    if (!/^\/(?:en|zh-cn)\/arcgis-pro\/(?:latest|\d+\.\d+)\/[a-zA-Z0-9._/-]+\.html$/i.test(parsed.pathname)) {
+    if (!/^\/(?:en|zh-cn)\/(?:arcgis-pro|arcgis-enterprise)\/(?:latest|\d+\.\d+)\/[a-zA-Z0-9._/-]+\.html$/i.test(parsed.pathname)) {
       return false;
     }
     if (parsed.pathname.includes('..')) return false;
